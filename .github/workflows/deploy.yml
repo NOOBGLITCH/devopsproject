@@ -1,4 +1,4 @@
-name: Deploy to AWS App Runner
+name: DevOps CI/CD (Terraform, ECR, App Runner)
 
 on:
   push:
@@ -12,7 +12,7 @@ env:
 
 jobs:
   deploy:
-    name: Terraform, Docker Build/Push & App Runner
+    name: IAM, ECR, Docker Push & App Runner
     runs-on: ubuntu-latest
 
     steps:
@@ -33,25 +33,27 @@ jobs:
         working-directory: terraform
         run: terraform init
 
-      - name: Terraform Apply
+      - name: Terraform Apply (IAM User & ECR Repository)
         working-directory: terraform
-        run: terraform apply -auto-approve
+        run: terraform apply -target=aws_iam_user.ecr_user -target=aws_ecr_repository.app -auto-approve
 
-      - name: Get Terraform Outputs
-        id: tf_outputs
+      - name: Get ECR Repository URL
+        id: ecr
         working-directory: terraform
-        run: |
-          echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
-          echo "apprunner_url=$(terraform output -raw apprunner_service_url)" >> "$GITHUB_OUTPUT"
+        run: echo "url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
 
       - name: Login to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
 
       - name: Build and Push Docker Image to ECR
         run: |
-          docker build -f dockerfile/Dockerfile -t ${{ steps.tf_outputs.outputs.ecr_url }}:latest .
-          docker push ${{ steps.tf_outputs.outputs.ecr_url }}:latest
+          docker build -f dockerfile/Dockerfile -t ${{ steps.ecr.outputs.url }}:latest .
+          docker push ${{ steps.ecr.outputs.url }}:latest
+
+      - name: Terraform Apply (App Runner Service)
+        working-directory: terraform
+        run: terraform apply -auto-approve
 
       - name: Output App Runner Public URL
-        run: |
-          echo "App Runner Public URL: ${{ steps.tf_outputs.outputs.apprunner_url }}"
+        working-directory: terraform
+        run: echo "App Runner Public URL: $(terraform output -raw apprunner_service_url)"
