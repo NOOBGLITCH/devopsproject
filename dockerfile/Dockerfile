@@ -1,7 +1,7 @@
 # Build the Frontend [dist folder]
 # Copy the dist folder content in Backend/public folder
 
-FROM node:20-alpine AS frontend-builder
+FROM node:alpine AS frontend-builder
 
 COPY ./app/Frontend /app
 
@@ -12,7 +12,7 @@ RUN npm install
 RUN npm run build
 
 # Build the Backend
-FROM node:20-alpine
+FROM node:alpine
 
 COPY ./app/Backend /app
 
