@@ -11,7 +11,7 @@ An end-to-end DevOps CI/CD project demonstrating automated AWS infrastructure pr
 
 ## Architecture & CI/CD Flow
 1. **Remote State & Provisioning (`terraform/`):**
-   - Stores the Terraform state file remotely (`backend.tf`) so infrastructure is tracked and not recreated on every CI/CD run.
+   - Stores the Terraform state file in an existing S3 bucket (`backend.tf`) so infrastructure is tracked and not recreated on every CI/CD run.
    - Creates an IAM user with Amazon ECR read/write permissions.
    - Provisions an Amazon ECR repository for container images.
 2. **Build & Push Container (`dockerfile/Dockerfile`):**
