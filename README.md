@@ -30,6 +30,7 @@ devopsproject/
 │   └── workflows/
 │       └── deploy.yml          # Automated CI/CD pipeline
 ├── terraform/
+│   ├── s3.tf                   # S3 bucket for Terraform remote state
 │   ├── backend.tf              # Remote state backend (prevents recreating infra)
 │   ├── provider.tf             # AWS provider configuration
 │   ├── variables.tf            # Input variables
