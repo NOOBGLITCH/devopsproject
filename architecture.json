@@ -84,7 +84,7 @@
     {
       "id": 3,
       "title": "Docker",
-      "badge": "node:alpine",
+      "badge": "Node:alpine",
       "color": "#0ea5e9",
       "images": [
         {
@@ -126,16 +126,16 @@
   ],
   "connections": [
     {
-      "label": "provision"
+      "label": "Provision"
     },
     {
-      "label": "build"
+      "label": "Build"
     },
     {
-      "label": "push"
+      "label": "Push"
     },
     {
-      "label": "deploy"
+      "label": "Deploy"
     }
   ]
 }
