@@ -46,7 +46,7 @@ jobs:
 
       - name: Terraform Apply (IAM User & ECR Repository)
         working-directory: terraform
-        run: terraform apply -target=aws_iam_user.ecr_user -target=aws_ecr_repository.app -auto-approve
+        run: terraform apply -var="aws_region=${{ env.AWS_REGION }}" -target=aws_iam_user.ecr_user -target=aws_ecr_repository.app -auto-approve
 
       - name: Get ECR Repository URL
         id: ecr
@@ -63,7 +63,7 @@ jobs:
 
       - name: Terraform Apply (App Runner Service)
         working-directory: terraform
-        run: terraform apply -auto-approve
+        run: terraform apply -var="aws_region=${{ env.AWS_REGION }}" -auto-approve
 
       - name: Output App Runner Public URL
         working-directory: terraform
