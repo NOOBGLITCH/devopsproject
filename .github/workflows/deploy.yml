@@ -67,4 +67,5 @@ jobs:
 
       - name: Output App Runner Public URL
         working-directory: terraform
-        run: echo "App Runner Public URL: $(terraform output -raw apprunner_service_url)"
+        run: |
+          echo "App Runner Public URL: $(terraform output -raw apprunner_service_url)"
