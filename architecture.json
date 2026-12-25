@@ -1,0 +1,141 @@
+{
+  "title": "devopsproject — CI/CD Cloud Workflow",
+  "subtitle": "GitHub Actions → Terraform (S3 State, IAM, ECR) → Docker → AWS App Runner",
+  "showHeader": true,
+  "titleFontSize": 32,
+  "titleColor": "#f8fafc",
+  "titleAccentColor": "#fb7185",
+  "layout": "horizontal",
+  "theme": "dark",
+  "bgStyle": "dots",
+  "bgColor": "#0f172a",
+  "bgColor2": "#1e1b4b",
+  "canvasPreset": "auto",
+  "customWidth": 1200,
+  "customHeight": 675,
+  "canvasPadding": 48,
+  "cardWidth": 196,
+  "cardMinHeight": 164,
+  "stepSpacing": 92,
+  "cardRadius": 16,
+  "cardBorderWidth": 2.5,
+  "cardShadow": true,
+  "cardShadowIntensity": 14,
+  "cardBgColor": "#1e293b",
+  "stepTitleFontSize": 13,
+  "badgeFontSize": 12,
+  "arrowLabelFontSize": 11.5,
+  "globalImgSize": 64,
+  "globalImgGap": 8,
+  "imgLayout": "auto",
+  "imgFit": "contain",
+  "arrowStyle": "dashed",
+  "effect": "marching",
+  "speed": 1,
+  "arrowThickness": 3.4,
+  "dashLength": 10,
+  "subtitleFontSize": 14,
+  "numberBadgeRadius": 11,
+  "numberFontSize": 11,
+  "captionFontSize": 10,
+  "arrowHeadLength": 12,
+  "pulseRadius": 6.5,
+  "cardGlowBlur": 22,
+  "shadowOffset": 6,
+  "dashSpeed": 58,
+  "sequentialSpeed": 1.1,
+  "gifFps": 15,
+  "gifDuration": 1.6,
+  "gifLoop": true,
+  "gifQuality": 10,
+  "isPlaying": false,
+  "activeTab": "json",
+  "cdnSlug": "docker",
+  "cdnVariant": "default",
+  "steps": [
+    {
+      "id": 1,
+      "title": "GitHub Actions",
+      "badge": "CI/CD",
+      "color": "#3b82f6",
+      "images": [
+        {
+          "url": "https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/github-actions/default.svg",
+          "width": null,
+          "height": null,
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Terraform",
+      "badge": "S3 · IAM · ECR",
+      "color": "#a855f7",
+      "images": [
+        {
+          "url": "https://thesvg.org/icons/terraform-badge/default.svg",
+          "width": null,
+          "height": null,
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Docker",
+      "badge": "node:alpine",
+      "color": "#0ea5e9",
+      "images": [
+        {
+          "url": "https://cdn.jsdelivr.net/npm/@thesvg/static@latest/dist/svg/docker/default.svg",
+          "width": null,
+          "height": null,
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Amazon ECR",
+      "badge": "Registry",
+      "color": "#f59e0b",
+      "images": [
+        {
+          "url": "https://thesvg.org/icons/aws-elastic-container-registry/default.svg",
+          "width": null,
+          "height": null,
+          "caption": ""
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "AWS App Runner",
+      "badge": "Deploy",
+      "color": "#f97316",
+      "images": [
+        {
+          "url": "https://thesvg.org/icons/aws-aws-app-runner/default.svg",
+          "width": null,
+          "height": null,
+          "caption": ""
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "label": "provision"
+    },
+    {
+      "label": "build"
+    },
+    {
+      "label": "push"
+    },
+    {
+      "label": "deploy"
+    }
+  ]
+}
