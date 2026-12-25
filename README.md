@@ -10,6 +10,9 @@ An end-to-end DevOps CI/CD project demonstrating automated AWS infrastructure pr
 - **Application:** React (Vite) Frontend + Node.js (Express) Backend
 
 ## Architecture & CI/CD Flow
+
+![CI/CD Cloud Workflow](./assets/architecture.gif)
+
 1. **Remote State & Provisioning (`terraform/`):**
    - Stores the Terraform state file in an existing S3 bucket (`backend.tf`) so infrastructure is tracked and not recreated on every CI/CD run.
    - Creates an IAM user with Amazon ECR read/write permissions.
