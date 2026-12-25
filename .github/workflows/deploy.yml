@@ -61,11 +61,17 @@ jobs:
           docker build -f dockerfile/Dockerfile -t ${{ steps.ecr.outputs.url }}:latest .
           docker push ${{ steps.ecr.outputs.url }}:latest
 
-      - name: Terraform Apply (App Runner Service)
+      - name: Terraform Apply (ECS Fargate Service)
         working-directory: terraform
         run: terraform apply -var="aws_region=${{ env.AWS_REGION }}" -auto-approve
 
-      - name: Output App Runner Public URL
+      - name: Output ECS Public URL
         working-directory: terraform
         run: |
-          echo "App Runner Public URL: $(terraform output -raw apprunner_service_url)"
+          CLUSTER=$(terraform output -raw ecs_cluster_name)
+          SERVICE=$(terraform output -raw ecs_service_name)
+          aws ecs wait services-stable --cluster "$CLUSTER" --services "$SERVICE" --region "$AWS_REGION"
+          TASK_ARN=$(aws ecs list-tasks --cluster "$CLUSTER" --service-name "$SERVICE" --region "$AWS_REGION" --query 'taskArns[0]' --output text)
+          ENI_ID=$(aws ecs describe-tasks --cluster "$CLUSTER" --tasks "$TASK_ARN" --region "$AWS_REGION" --query 'tasks[0].attachments[0].details[?name==`networkInterfaceId`].value' --output text)
+          PUBLIC_IP=$(aws ec2 describe-network-interfaces --network-interface-ids "$ENI_ID" --region "$AWS_REGION" --query 'NetworkInterfaces[0].Association.PublicIp' --output text)
+          echo "ECS Public URL: http://${PUBLIC_IP}:3000"

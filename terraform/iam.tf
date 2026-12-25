@@ -8,9 +8,9 @@ resource "aws_iam_user_policy_attachment" "ecr_power_user" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser"
 }
 
-# IAM Role for AWS App Runner to pull images from ECR
-resource "aws_iam_role" "apprunner_ecr_access" {
-  name = "${var.apprunner_service_name}-ecr-access"
+# IAM Role for ECS Task Execution (pulling images from ECR & logging)
+resource "aws_iam_role" "ecs_task_execution" {
+  name = "${var.apprunner_service_name}-ecs-exec-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -18,7 +18,7 @@ resource "aws_iam_role" "apprunner_ecr_access" {
       {
         Effect = "Allow"
         Principal = {
-          Service = "build.apprunner.amazonaws.com"
+          Service = "ecs-tasks.amazonaws.com"
         }
         Action = "sts:AssumeRole"
       }
@@ -26,7 +26,7 @@ resource "aws_iam_role" "apprunner_ecr_access" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "apprunner_ecr_access" {
-  role       = aws_iam_role.apprunner_ecr_access.name
-  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSAppRunnerServicePolicyForECRAccess"
+resource "aws_iam_role_policy_attachment" "ecs_task_execution" {
+  role       = aws_iam_role.ecs_task_execution.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
 }
