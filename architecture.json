@@ -1,6 +1,6 @@
 {
   "title": "Devopsproject — CI/CD Cloud Workflow",
-  "subtitle": "GitHub Actions → Terraform (S3 State, IAM, ECR) → Docker → AWS App Runner",
+  "subtitle": "GitHub Actions → Terraform (S3 State, IAM, ECR) → Docker → Amazon ECS",
   "showHeader": true,
   "titleFontSize": 32,
   "titleColor": "#f8fafc",
@@ -111,12 +111,12 @@
     },
     {
       "id": 5,
-      "title": "AWS App Runner",
-      "badge": "Deploy",
+      "title": "Amazon ECS",
+      "badge": "Fargate",
       "color": "#f97316",
       "images": [
         {
-          "url": "https://thesvg.org/icons/aws-aws-app-runner/default.svg",
+          "url": "https://thesvg.org/icons/aws-amazon-elastic-container-service/default.svg",
           "width": null,
           "height": null,
           "caption": "Live Public URL"

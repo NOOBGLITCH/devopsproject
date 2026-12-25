@@ -1,11 +1,13 @@
 # devopsproject
 
-An end-to-end DevOps CI/CD project demonstrating automated AWS infrastructure provisioning, containerization, and cloud deployment using **Terraform**, **Docker**, **Amazon ECR**, **AWS App Runner**, and **GitHub Actions**.
+An end-to-end DevOps CI/CD project demonstrating automated AWS infrastructure provisioning, containerization, and cloud deployment using **Terraform**, **Docker**, **Amazon ECR**, **Amazon ECS (Fargate)**, and **GitHub Actions**.
+
+> **Live Deployed URL:** `http://3.110.171.164:3000`
 
 ## Tech Stack
 - **CI/CD:** GitHub Actions
 - **Infrastructure as Code:** Terraform (AWS Provider)
-- **Cloud & Compute:** AWS IAM, Amazon ECR, AWS App Runner
+- **Cloud & Compute:** AWS IAM, Amazon ECR, Amazon ECS (Fargate), Amazon S3
 - **Containerization:** Docker (Multi-stage `node:alpine`)
 - **Application:** React (Vite) Frontend + Node.js (Express) Backend
 
@@ -20,9 +22,9 @@ An end-to-end DevOps CI/CD project demonstrating automated AWS infrastructure pr
 2. **Build & Push Container (`dockerfile/Dockerfile`):**
    - Uses a multi-stage `node:alpine` build to compile the React frontend (`app/Frontend`) and bundle it into the Express backend (`app/Backend`).
    - Authenticates to Amazon ECR and pushes the `:latest` image.
-3. **Deploy & Expose (`AWS App Runner`):**
-   - Provisions and updates the AWS App Runner service using the ECR image.
-   - Outputs the live public App Runner URL.
+3. **Deploy & Expose (`Amazon ECS Fargate`):**
+   - Provisions and updates the Amazon ECS Fargate service using the ECR image on port `3000`.
+   - Outputs the live public ECS URL (`http://3.110.171.164:3000`).
 
 ## Repository Structure
 ```text
@@ -38,8 +40,8 @@ devopsproject/
 │   ├── variables.tf            # Input variables
 │   ├── iam.tf                  # IAM user with ECR read/write permissions
 │   ├── ecr.tf                  # Amazon ECR repository
-│   ├── apprunner.tf            # AWS App Runner service
-│   └── outputs.tf              # ECR URL & App Runner public URL outputs
+│   ├── ecs.tf                  # Amazon ECS Fargate cluster, task & service
+│   └── outputs.tf              # ECR URL & ECS cluster/service outputs
 ├── dockerfile/
 │   └── Dockerfile              # Multi-stage node:alpine Dockerfile
 └── app/
