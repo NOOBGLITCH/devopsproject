@@ -31,7 +31,7 @@ jobs:
 
       - name: Ensure Terraform State S3 Bucket Exists
         run: |
-          BUCKET="devopsproject-terraform-state"
+          BUCKET="noobglitch-devopsproject-tfstate"
           if ! aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
             if [ "$AWS_REGION" = "us-east-1" ]; then
               aws s3api create-bucket --bucket "$BUCKET" --region "$AWS_REGION"
