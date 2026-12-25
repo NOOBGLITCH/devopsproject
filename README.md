@@ -11,7 +11,7 @@ An end-to-end DevOps CI/CD project demonstrating automated AWS infrastructure pr
 
 ## Architecture & CI/CD Flow
 
-![CI/CD Cloud Workflow](./assets/architecture.gif)
+<img src="./assets/architecture.gif" width="100%" alt="CI/CD Cloud Workflow" />
 
 1. **Remote State & Provisioning (`terraform/`):**
    - Stores the Terraform state file in an existing S3 bucket (`backend.tf`) so infrastructure is tracked and not recreated on every CI/CD run.
