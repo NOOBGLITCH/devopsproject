@@ -1,5 +1,5 @@
 {
-  "title": "devopsproject — CI/CD Cloud Workflow",
+  "title": "Devopsproject — CI/CD Cloud Workflow",
   "subtitle": "GitHub Actions → Terraform (S3 State, IAM, ECR) → Docker → AWS App Runner",
   "showHeader": true,
   "titleFontSize": 32,
@@ -84,7 +84,7 @@
     {
       "id": 3,
       "title": "Docker",
-      "badge": "Node:alpine",
+      "badge": "Node:Alpine",
       "color": "#0ea5e9",
       "images": [
         {
